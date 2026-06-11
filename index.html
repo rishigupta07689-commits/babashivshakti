@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babashiv Shakti Tobacco Trading Company</title>
+    <style>
+        :root {
+            --primary-green: #0a3311;
+            --accent-gold: #d4af37;
+            --dark-bg: #111111;
+            --card-bg: #ffffff;
+            --body-bg: #f7f9f6;
+            --text-main: #2b2b2b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--body-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .top-bar {
+            background-color: var(--primary-green);
+            color: white;
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        header {
+            background: linear-gradient(135deg, #07220b 0%, #0d3815 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #e2e8f0;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--accent-gold);
+            margin-bottom: 40px;
+        }
+
+        .welcome-card h2 {
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .category-title {
+            background: linear-gradient(90deg, var(--primary-green) 0%, #174d1f 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 35px 0 20px 0;
+            font-size: 1.4rem;
+            border-bottom: 3px solid var(--accent-gold);
+            letter-spacing: 0.5px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-icon {
+            background: linear-gradient(135deg, #f4ecd9 0%, #e2ebd5 100%);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-green);
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-info h3 {
+            color: var(--primary-green);
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #555;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .more-details {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--accent-gold);
+            font-size: 0.9rem;
+            color: #444;
+            background: #fffdf9;
+        }
+
+        .readmore-btn {
+            background: none;
+            border: none;
+            color: #b38619;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: left;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            text-decoration: underline;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact-details h2, .map-section h2 {
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 5px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .info-item strong {
+            color: var(--primary-green);
+        }
+
+        .map-wrapper {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid var(--primary-green);
+            height: 320px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25D366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+            background-color: #20ba5a;
+        }
+
+        footer {
+            background: #071c0a;
+            color: #a3b8a6;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            font-size: 0.95rem;
+            border-top: 4px solid var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        📞 Order Now & Wholesale Enquiries: +91 7860584955 | ✉️ babashivshaktitobboco@gmail.com
+    </div>
+
+    <header>
+        <h1>Babashiv Shakti Tobacco Trading Company</h1>
+        <p>Premium Quality Tobacco Growers, Processors & Bulk Suppliers</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="welcome-card">
+            <h2>Welcome to Babashiv Shakti Tobacco Trading Company</h2>
+            <p>Hum Kaimganj (Farrukhabad, U.P.) se poore Bharat me sabse behtareen quality ke tambaaku products aur leaf materials supply karte hain. Hamare paas 100% natural, premium processed aur high-demand categories ka bada wholesale stock hamesha taiyar rehta hai.</p>
+        </div>
+
+        <!-- CATEGORY 1 -->
+        <div class="category-title">🍃 Category 1: Leaf Products (पत्ती प्रोडक्ट्स)</div>
+        <div class="product-grid">
+            <div class="product-card"><div class="product-icon">🍃</div><div class="product-info"><h3>Leaf 5 Number (Orcha)</h3><p>Premium quality orcha quality leaf product designed for bulk buyers...</p><div class="more-details" id="d1">Iski heavy consistency aur classic strong aroma isko market me top seller banati hai. Wholesale order par turant discounting di jati hai.</div><button class="readmore-btn" onclick="toggleDetails('d1', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🍂</div><div class="product-info"><h3>Leaf Powder</h3><p>Finely milled, multi-filtered pure tobacco leaf powder product...</p><div class="more-details" id="d2">Uniform composition aur bina kisi mix-up ke pure tobacco leaves se banaya gaya powder jo industry standards ko meet karta hai.</div><button class="readmore-btn" onclick="toggleDetails('d2', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🍃</div><div class="product-info"><h3>Mainpuri (Leaf-18 Number)</h3><p>The famous traditional regional style premium number-18 tobacco blend...</p><div class="more-details" id="d3">Iska taste aur texture poore UP aur aaspaas ke states me behad lokpriya hai. Heavy packing me available hai.</div><button class="readmore-btn" onclick="toggleDetails('d3', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🍁</div><div class="product-info"><h3>Tobacco Leaf</h3><p>Sun-cured and perfectly dried natural whole tobacco leaves...</p><div class="more-details" id="d4">Farms se freshly sorted aur hand-picked leaves jinki moisture ko natural tareeke se maintain kiya gaya hai.</div><button class="readmore-btn" onclick="toggleDetails('d4', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">✂️</div><div class="product-info"><h3>Chopped-Leaf (Used For Hukka)</h3><p>Specially cut uniformly chopped tobacco leaf mix for premium hookah use...</p><div class="more-details" id="d5">Hukka processing ke liye perfect dimension me chopped patti. Yeh smooth burning aur long-lasting quality ensure karti hai.</div><button class="readmore-btn" onclick="toggleDetails('d5', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🌾</div><div class="product-info"><h3>Gardha (Leaf-Dust)</h3><p>Fine quality processed residual tobacco dust material for manufacturing...</p><div class="more-details" id="d6">Bina mitti ya kachre ke perfect filtering process se nikali gayi high strength leaf-dust jo raw material ke taur par use hoti hai.</div><button class="readmore-btn" onclick="toggleDetails('d6', this)">Read More</button></div></div>
+        </div>
+
+        <!-- CATEGORY 2 -->
+        <div class="category-title">🌱 Category 2: Petiole (Nas) Products (नस प्रोडक्ट्स)</div>
+        <div class="product-grid">
+            <div class="product-card"><div class="product-icon">🌱</div><div class="product-info"><h3>Nas Bukki (Petiole Dust)</h3><p>High-potency processed petiole dust product directly from Kaimganj mills...</p><div class="more-details" id="n1">Iska uniform size aur high quality standard manufacturing me iski binding capacity ko behad badiya banata hai.</div><button class="readmore-btn" onclick="toggleDetails('n1', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🌾</div><div class="product-info"><h3>Nas Powder (Petiole Powder)</h3><p>Ultra-fine ground petiole powder tailored for standard processing units...</p><div class="more-details" id="n2">Properly dried material se grind kiya hua sharp tone raw material jo regular supply ke sath deliver hota hai.</div><button class="readmore-btn" onclick="toggleDetails('n2', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🧪</div><div class="product-info"><h3>Nas Powder With Lime</h3><p>Special mixture formulation containing lime mixed petiole powder...</p><div class="more-details" id="n3">Proper ratio aur balance ke sath ready kiya gaya raw stock jo instant use ke premium segment me highly demanded hai.</div><button class="readmore-btn" onclick="toggleDetails('n3', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🪵</div><div class="product-info"><h3>Kampla Nas (Petiole)</h3><p>Selected raw structured premium Kampla petiole pieces...</p><div class="more-details" id="n4">Traditonal grading methodology se pass kiya hua pure material jo kheti ke sabse solid plants se select hokar aata hai.</div><button class="readmore-btn" onclick="toggleDetails('n4', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🔢</div><div class="product-info"><h3>Nas 6 Number</h3><p>Standard grade number-6 petiole segment product for specific blends...</p><div class="more-details" id="n5">Purified composition aur constant availability ke sath market me best competitive wholesale price par directly available hai.</div><button class="readmore-btn" onclick="toggleDetails('n5', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🔢</div><div class="product-info"><h3>Nas 7 Number</h3><p>Mid-range strong grade number-7 petiole stock for elite production...</p><div class="more-details" id="n6">Clean filtering system se processed, bina kisi external impurities ke hamari specialized machine-cut grade.</div><button class="readmore-btn" onclick="toggleDetails('n6', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🔢</div><div class="product-info"><h3>Nas 10 Number</h3><p>Premium top-tier graded number-10 petiole product line...</p><div class="more-details" id="n7">Is line ka sabse barik aur customized strong option jo heavy consumers aur premium processing houses me highly recommended hai.</div><button class="readmore-btn" onclick="toggleDetails('n7', this)">Read More</button></div></div>
+        </div>
+
+        <!-- CATEGORY 3 -->
+        <div class="category-title">🪵 Category 3: Lakdi (Stem) Products (लकड़ी प्रोडक्ट्स)</div>
+        <div class="product-grid">
+            <div class="product-card"><div class="product-icon">🌾</div><div class="product-info"><h3>Bukki (Stem Dust)</h3><p>Premium filtered steam dust material for bulk trading houses...</p><div class="more-details" id="l1">High level refinement ke sath ensure kiya jata hai ki isme dust structure proper consistency ke sath maujood rahe.</div><button class="readmore-btn" onclick="toggleDetails('l1', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">💨</div><div class="product-info"><h3>Crush Stem Hukka Tobacco</h3><p>Heavy crushed stem blend custom-made for deep smoke hukka products...</p><div class="more-details" id="l2">Traditional aur modern smoking mixtures dono ke liye fit baithne wali specialized crush cutting jo direct delivery ke liye packing me aati hai.</div><button class="readmore-btn" onclick="toggleDetails('l2', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🪵</div><div class="product-info"><h3>Lakdi (Crushed-Stem)</h3><p>Cleaned and heavily crushed pure natural stem pieces...</p><div class="more-details" id="l3">Natural raw texture ke sath wholesale processing factories ke liye ideal commodity jo long time backup supply me accessible hai.</div><button class="readmore-btn" onclick="toggleDetails('l3', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">🔢</div><div class="product-info"><h3>Lakdi 10 Number</h3><p>Fine-graded machine filtered number-10 stem selection...</p><div class="more-details" id="l4">Thorough validation aur filtering checkpoints se guzar kar packing bag me bhari jane wali uniform lakdi variety.</div><button class="readmore-btn" onclick="toggleDetails('l4', this)">Read More</button></div></div>
+            <div class="product-card"><div class="product-icon">📦</div><div class="product-info"><h3>Tobacco Powder</h3><p>Multi-purpose high-strength standard commercial tobacco powder...</p><div class="more-details" id="l5">Agriculture and processing requirements me use hone wala classic dynamic tobacco powder stock available at lowest prices.</div><button class="readmore-btn" onclick="toggleDetails('l5', this)">Read More</button></div></div>
+        </div>
+
+        <div class="footer-grid">
+            <div class="contact-details">
+                <h2>Contact Information</h2>
+                <div class="info-item"><strong>🏢 Company Name:</strong> Babashiv Shakti Tobacco Trading Company</div>
+                <div class="info-item"><strong>📍 Address:</strong> Village Muddaul, Near Kampil Road, Tehsil Kaimganj, Dist - Farrukhabad, Pincode - 209502, Uttar Pradesh, India</div>
+                <div class="info-item"><strong>📞 Contact Person:</strong> Chirag</div>
+                <div class="info-item"><strong>📱 Phone / Mobile:</strong> +91 7860584955</div>
+                <div class="info-item"><strong>✉️ Business Email:</strong> babashivshaktitobboco@gmail.com</div>
+            </div>
+            <div class="map-section">
+                <h2>📍 Google Map Location</h2>
+                <div class="map-wrapper">
+                    <!-- Embedded Map Link via client maps coordinates -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3536.012586524316!2d79.2885449!3d27.5931234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjd2MzUnMzUuMiJOIDc5wrAxNyczOC44IkU!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="https://wa.me/917860584955?text=Hello%20Babashiv%20Shakti%20Tobacco%20Trading%20Company,%20mujhe%20aapke%20products%20ka%20wholesale%20rate%20chahiye." class="whatsapp-float" target="_blank">
+        💬 WhatsApp Chat
+    </a>
+
+    <footer>
+        <p>© 2026 Babashiv Shakti Tobacco Trading Company. All Rights Reserved.<br>Premium Wholesale Leaf & Tobacco Products.</p>
+    </footer>
+
+    <script>
+        function toggleDetails(id, btn) {
+            var element = document.getElementById(id);
+            if (element.style.display === "block") {
+                element.style.display = "none";
+                btn.innerText = "Read More";
+            } else {
+                element.style.display = "block";
+                btn.innerText = "Read Less";
+            }
+        }
+    </script>
+
+</body>
+</html>
